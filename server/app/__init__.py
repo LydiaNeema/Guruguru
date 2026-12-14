@@ -28,8 +28,8 @@ def create_app():
     from app.models.partnership import Partnership
     from app.models.programs import Programs
     from app.models.school import School
-    from app.models.testimonials import Testimonials
-    from app.models.volunteers import Volunteers
+    from app.models.testimonials import Testimonial
+    from app.models.volunteers import Volunteer
 
     # ------------------- Register blueprints -------------------
     from app.routes.school import school_bp

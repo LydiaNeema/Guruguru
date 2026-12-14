@@ -16,8 +16,10 @@ class Gallery(db.Model):
     def to_dict(self):
         return {
             'id': self.id,
+            'url': self.url,
             'name': self.name,
-            'description': self.description,
-            'created_at': self.created_at.isoformat(),
-            'updated_at': self.updated_at.isoformat()
+            'caption': self.caption,
+            'created_at': self.created_at.isoformat() if self.created_at else None,
+            'updated_at': self.updated_at.isoformat() if self.updated_at else None
         }
+        

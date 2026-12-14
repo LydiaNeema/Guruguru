@@ -2,7 +2,7 @@ from app import db
 
 class Donations(db.Model):
     __tablename__ = 'donations'
-    id = db.Column(db.Interger,primary_key=True)
+    id = db.Column(db.Integer,primary_key=True)
     donor_name = db.Column(db.String(100), nullable=False)
     donor_email = db.Column(db.String(100), nullable=False)
     amount = db.Column(db.Float, nullable=False)

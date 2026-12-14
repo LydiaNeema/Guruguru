@@ -8,8 +8,8 @@ from .impact import Impact
 from .partnership import Partnership
 from .programs import Programs
 from .school import School
-from .testimonials import Testimonials
-from .volunteers import Volunteers
+from .testimonials import Testimonial
+from .volunteers import Volunteer
 
 __all__ = [
     "Contact",
@@ -19,6 +19,6 @@ __all__ = [
     "Partnership",
     "Programs",
     "School",
-    "Testimonials",
-    "Volunteers",
+    "Testimonial",
+    "Volunteer",
 ]
