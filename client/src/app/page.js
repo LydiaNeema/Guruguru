@@ -28,7 +28,7 @@ export default function Home() {
         aria-label="Hero"
       >
         <Image
-          src="/survey3.jpg"
+          src="/Guruguru9.jpeg"
           alt="Children learning at Guruguru Christian School"
           priority
           fill
@@ -102,7 +102,7 @@ export default function Home() {
 
             <div className="rounded-lg overflow-hidden shadow-lg">
               <Image
-                src="/survey3.jpg"
+                src="/Guruguru1.jpeg"
                 alt="Students in classroom"
                 width={900}
                 height={600}
@@ -188,7 +188,7 @@ export default function Home() {
         <div className="max-w-6xl mx-auto px-6">
           <h3 className="text-2xl font-bold text-center mb-8">Gallery</h3>
           <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-            {["/g1.jpg","/g2.jpg","/g3.jpg","/g4.jpg","/g5.jpg","/g6.jpg"].map((src,i)=>(
+            {["/Guruguru1.jpeg","/Guruguru2.jpeg","/Guruguru3.jpeg","/Guruguru4.jpeg","/Guruguru5.jpeg","/Guruguru6.jpeg"].map((src,i)=>(
               <div key={i} className="rounded overflow-hidden shadow-sm">
                 <Image src={src} alt={`Gallery ${i+1}`} width={400} height={300} className="w-full h-28 object-cover"/>
               </div>
