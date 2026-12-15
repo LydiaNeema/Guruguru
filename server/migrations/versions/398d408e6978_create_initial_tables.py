@@ -1,8 +1,8 @@
 """Create initial tables
 
-Revision ID: 8e7a8b9e792e
+Revision ID: 398d408e6978
 Revises: 
-Create Date: 2026-12-15 19:03:26.788728
+Create Date: 2026-12-15 19:45:23.132689
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '8e7a8b9e792e'
+revision = '398d408e6978'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -72,13 +72,12 @@ def upgrade():
     )
     op.create_table('programs',
     sa.Column('id', sa.Integer(), nullable=False),
-    sa.Column('org_name', sa.String(length=100), nullable=False),
-    sa.Column('contact_email', sa.String(length=100), nullable=False),
-    sa.Column('message', sa.Text(), nullable=True),
+    sa.Column('name', sa.String(length=100), nullable=False),
+    sa.Column('description', sa.Text(), nullable=True),
+    sa.Column('image_url', sa.String(length=255), nullable=True),
     sa.Column('created_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=True),
     sa.Column('updated_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=True),
-    sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('contact_email')
+    sa.PrimaryKeyConstraint('id')
     )
     op.create_table('schools',
     sa.Column('id', sa.Integer(), nullable=False),
