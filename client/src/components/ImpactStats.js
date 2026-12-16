@@ -14,22 +14,32 @@ const FALLBACK_IMPACT = [
 
 // Three looks for the same numbers: the hero banner, the small cards, a full page.
 const VARIANTS = {
+  // Floating white strip under the hero
+  band: {
+    wrapper: "grid grid-cols-2 md:grid-cols-4 gap-px overflow-hidden rounded-2xl bg-gray-100 shadow-xl ring-1 ring-black/5",
+    card: "bg-white px-4 py-7 text-center",
+    number: "font-heading text-3xl font-semibold text-brand-800 md:text-4xl",
+    label: "mt-1 text-sm text-gray-600",
+  },
+  // On a dark background
   hero: {
     wrapper: "mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-white",
     card: "bg-white/10 backdrop-blur-sm rounded-lg py-6 px-4 text-center",
     number: "text-2xl md:text-3xl font-extrabold",
     label: "mt-1 text-sm",
   },
+  // Small cards
   card: {
     wrapper: "mt-10 grid md:grid-cols-3 gap-4",
-    card: "bg-white rounded-lg shadow p-4",
-    number: "text-xl font-bold",
+    card: "rounded-xl bg-white p-4 shadow-sm ring-1 ring-brand-900/5",
+    number: "font-heading text-xl font-semibold text-brand-800",
     label: "text-sm text-gray-600",
   },
+  // The full Impact page
   grid: {
     wrapper: "grid grid-cols-2 md:grid-cols-3 gap-6",
-    card: "bg-white rounded-lg shadow-sm border p-8 text-center",
-    number: "text-4xl font-extrabold text-yellow-600",
+    card: "rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-brand-900/5",
+    number: "font-heading text-4xl font-semibold text-brand-700",
     label: "mt-2 text-gray-700",
   },
 };

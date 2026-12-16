@@ -50,10 +50,18 @@ export default function ProgramsSection() {
   return (
     <div className="grid md:grid-cols-3 gap-6">
       {programs.map((program) => (
-        <article key={program.id} className="bg-white rounded-lg shadow-sm p-6 border">
-          <div className="text-3xl">{ICONS[program.name] || "✨"}</div>
-          <h4 className="mt-4 font-semibold text-lg">{program.name}</h4>
-          <p className="mt-2 text-gray-600">{program.description}</p>
+        <article
+          key={program.id}
+          className="rounded-2xl bg-white p-8 shadow-sm ring-1 ring-brand-900/5 transition hover:-translate-y-1 hover:shadow-lg"
+        >
+          <div
+            className="flex h-14 w-14 items-center justify-center rounded-full bg-gold-400/25 text-3xl"
+            aria-hidden="true"
+          >
+            {ICONS[program.name] || "✨"}
+          </div>
+          <h3 className="mt-5 text-xl font-semibold text-brand-900">{program.name}</h3>
+          <p className="mt-2 leading-relaxed text-gray-600">{program.description}</p>
         </article>
       ))}
     </div>

@@ -42,9 +42,10 @@ export default function TestimonialsSection() {
   return (
     <div className="grid md:grid-cols-3 gap-6">
       {testimonials.map((item) => (
-        <blockquote key={item.id} className="bg-gray-50 p-6 rounded-lg shadow-sm border">
-          <p className="text-gray-800 italic">“{item.content}”</p>
-          <cite className="mt-4 block text-sm text-gray-600">— {item.author}</cite>
+        <blockquote key={item.id} className="rounded-2xl bg-cream p-8 ring-1 ring-brand-900/5">
+          <div className="font-heading text-5xl leading-none text-gold-500" aria-hidden="true">“</div>
+          <p className="mt-2 text-lg leading-relaxed text-gray-800">{item.content}</p>
+          <cite className="mt-5 block text-sm font-bold not-italic text-brand-700">— {item.author}</cite>
         </blockquote>
       ))}
     </div>
