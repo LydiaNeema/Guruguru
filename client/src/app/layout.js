@@ -15,6 +15,8 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata = {
+  // Needed so canonical and social-share URLs become absolute. Set NEXT_PUBLIC_SITE_URL in production.
+  metadataBase: new URL(process.env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"),
   title: "Guruguru Christian School",
   description: "Building brighter furtures through education and faith.",
 };
