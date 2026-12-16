@@ -116,7 +116,7 @@ def register_crud(bp, model, label, spec,
             db.session.commit()
         except IntegrityError:
             db.session.rollback()
-            return error(f"{label} conflicts with an existing record (duplicate value).", 409)
+            return error("A matching record already exists.", 409)
         return None
 
     def list_items():
