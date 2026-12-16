@@ -51,6 +51,7 @@ export default function NavBar() {
             <Link className="text-gray-700 hover:text-gray-900 px-2 py-1 rounded text-sm" href="/#home">Home</Link>
             <Link className="text-gray-700 hover:text-gray-900 px-2 py-1 rounded text-sm" href="/about">About Us</Link>
             <Link className="text-gray-700 hover:text-gray-900 px-2 py-1 rounded text-sm" href="/what-we-do">What We Do</Link>
+            <Link className="text-gray-700 hover:text-gray-900 px-2 py-1 rounded text-sm" href="/impact">Impact</Link>
             <Link className="text-gray-700 hover:text-gray-900 px-2 py-1 rounded text-sm" href="/gallery">Gallery</Link>
             <Link className="text-gray-700 hover:text-gray-900 px-2 py-1 rounded text-sm" href="/contact">Contact Us</Link>
 
@@ -93,6 +94,7 @@ export default function NavBar() {
           <Link onClick={() => setMobileOpen(false)} href="/#home" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Home</Link>
           <Link onClick={() => setMobileOpen(false)} href="/about" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">About Us</Link>
           <Link onClick={() => setMobileOpen(false)} href="/what-we-do" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">What We Do</Link>
+          <Link onClick={() => setMobileOpen(false)} href="/impact" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Impact</Link>
           <Link onClick={() => setMobileOpen(false)} href="/gallery" className="block px-3 py-2 rounded-md text-base font-medium text-gray-700 hover:bg-gray-50">Gallery</Link>
 
           <div className="border-t border-gray-100"></div>

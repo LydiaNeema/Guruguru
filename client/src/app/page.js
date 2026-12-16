@@ -5,6 +5,8 @@ import Image from "next/image";
 import Link from "next/link";
 import ProgramsSection from "@/src/components/ProgramsSection";
 import TestimonialsSection from "@/src/components/TestimonialsSection";
+import ImpactStats from "@/src/components/ImpactStats";
+import GallerySection from "@/src/components/GallerySection";
 
 export default function Home() {
   // smooth scroll for internal links (works client-side)
@@ -69,12 +71,10 @@ export default function Home() {
           </div>
 
           {/* Impact metrics */}
-          <div className="mt-10 grid grid-cols-2 sm:grid-cols-4 gap-4 text-white">
-            <Metric number="+1000" label="Students supported" />
-            <Metric number="4" label="New classrooms (since 2021)" />
-            <Metric number="90%" label="Pass rate / transition" />
-            <Metric number="+4" label="Community projects" />
-          </div>
+          <ImpactStats
+            variant="hero"
+            metrics={["students_supported", "new_classrooms", "pass_rate", "community_projects"]}
+          />
         </div>
       </section>
 
@@ -147,11 +147,7 @@ export default function Home() {
             <a href="/partnerships" className="px-6 py-3 rounded-md border bg-white hover:bg-gray-50">Partner With Us</a>
           </div>
 
-          <div className="mt-10 grid md:grid-cols-3 gap-4">
-            <StatCard number="+1000" label="Students supported" />
-            <StatCard number="120" label="Monthly meals provided" />
-            <StatCard number="+6" label="Active volunteers" />
-          </div>
+          <ImpactStats variant="card" metrics={["students_supported", "monthly_meals", "active_volunteers"]} />
         </div>
       </section>
 
@@ -159,13 +155,7 @@ export default function Home() {
       <section id="Gallery" className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <h3 className="text-2xl font-bold text-center mb-8">Gallery</h3>
-          <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-6 gap-3">
-            {["/Guruguru1.jpeg","/Guruguru2.jpeg","/Guruguru3.jpeg","/Guruguru4.jpeg","/Guruguru5.jpeg","/Guruguru6.jpeg"].map((src,i)=>(
-              <div key={i} className="rounded overflow-hidden shadow-sm">
-                <Image src={src} alt={`Gallery ${i+1}`} width={400} height={300} className="w-full h-28 object-cover"/>
-              </div>
-            ))}
-          </div>
+          <GallerySection limit={6} compact />
         </div>
       </section>
 
@@ -196,21 +186,3 @@ export default function Home() {
   );
 }
 
-/* Small presentational subcomponents */
-function Metric({ number, label }) {
-  return (
-    <div className="bg-white/10 backdrop-blur-sm rounded-lg py-6 px-4 text-center">
-      <div className="text-2xl md:text-3xl font-extrabold">{number}</div>
-      <div className="mt-1 text-sm">{label}</div>
-    </div>
-  );
-}
-
-function StatCard({ number, label }) {
-  return (
-    <div className="bg-white rounded-lg shadow p-4">
-      <div className="text-xl font-bold">{number}</div>
-      <div className="text-sm text-gray-600">{label}</div>
-    </div>
-  );
-}

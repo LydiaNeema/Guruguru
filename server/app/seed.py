@@ -5,9 +5,11 @@ Run from the server/ folder:   pipenv run python -m app.seed
 Safe to run more than once: a record is only added if one with the same
 name (or author) is not already there. Nothing is ever deleted or changed.
 """
-from datetime import date
+from datetime import date, datetime, timezone
 
 from app import create_app, db
+from app.models.gallery import Gallery
+from app.models.impact import Impact
 from app.models.programs import Programs
 from app.models.school import School
 from app.models.testimonials import Testimonial
@@ -76,6 +78,22 @@ TESTIMONIALS = [
     },
 ]
 
+# Figures taken from the website's Home page. Please confirm they are accurate.
+# `metric` is a stable key the website looks up; `description` is the label
+# visitors see; `unit` is shown straight after the number ("1,000+", "90%").
+IMPACT = [
+    {"metric": "students_supported", "description": "Students supported", "value": 1000, "unit": "+"},
+    {"metric": "new_classrooms", "description": "New classrooms (since 2021)", "value": 4, "unit": None},
+    {"metric": "pass_rate", "description": "Pass rate / transition", "value": 90, "unit": "%"},
+    {"metric": "community_projects", "description": "Community projects", "value": 4, "unit": "+"},
+    {"metric": "monthly_meals", "description": "Monthly meals provided", "value": 120, "unit": None},
+    {"metric": "active_volunteers", "description": "Active volunteers", "value": 6, "unit": "+"},
+]
+
+# Put your real photos in client/public/gallery/ and list them here, e.g.
+#   {"url": "/gallery/assembly.jpg", "name": "Morning assembly", "caption": "Pupils at assembly"},
+GALLERY = []
+
 
 def add_if_missing(model, lookup, values):
     """Add a record unless one matching `lookup` already exists."""
@@ -86,7 +104,7 @@ def add_if_missing(model, lookup, values):
 
 
 def seed():
-    added = {"schools": 0, "programs": 0, "testimonials": 0}
+    added = {"schools": 0, "programs": 0, "testimonials": 0, "impact": 0, "gallery": 0}
 
     if add_if_missing(School, {"name": SCHOOL["name"]}, SCHOOL):
         added["schools"] += 1
@@ -99,6 +117,15 @@ def seed():
         values = {**item, "date": date.today()}
         if add_if_missing(Testimonial, {"author": item["author"]}, values):
             added["testimonials"] += 1
+
+    now = datetime.now(timezone.utc).replace(tzinfo=None)
+    for item in IMPACT:
+        if add_if_missing(Impact, {"metric": item["metric"]}, {**item, "date": now}):
+            added["impact"] += 1
+
+    for photo in GALLERY:
+        if add_if_missing(Gallery, {"url": photo["url"]}, photo):
+            added["gallery"] += 1
 
     db.session.commit()
     return added
