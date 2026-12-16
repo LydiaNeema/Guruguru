@@ -3,7 +3,7 @@ from app import db
 class Impact(db.Model):
     __tablename__ = 'impact'
     id = db.Column(db.Integer, primary_key=True)
-    message = db.Column(db.String(255), nullable=False)
+    description = db.Column(db.String(255), nullable=False)
     metric = db.Column(db.String(100), nullable=False)  # e.g., number of people helped
     value = db.Column(db.Float, nullable=False)  # e.g., 1500.0
     date = db.Column(db.DateTime, nullable=False)

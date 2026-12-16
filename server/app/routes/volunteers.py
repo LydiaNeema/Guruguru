@@ -1,3 +1,14 @@
 from flask import Blueprint
+from app.models.volunteers import Volunteer
+from app.routes.helpers import register_crud
 
 volunteers_bp = Blueprint("volunteers", __name__)
+
+register_crud(volunteers_bp, Volunteer, "Volunteer application", {
+    "name": {"type": "str", "max": 100, "required": True},
+    "email": {"type": "email", "max": 100, "required": True},
+    "phone": {"type": "str", "max": 15},
+    "skills": {"type": "text"},
+    "availability": {"type": "str", "max": 100},
+    "notes": {"type": "text"},
+}, actions=("create",), echo=False)

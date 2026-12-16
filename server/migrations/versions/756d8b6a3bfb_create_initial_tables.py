@@ -1,8 +1,8 @@
 """Create initial tables
 
-Revision ID: 398d408e6978
+Revision ID: 756d8b6a3bfb
 Revises: 
-Create Date: 2026-12-15 19:45:23.132689
+Create Date: 2026-12-16 09:45:24.068761
 
 """
 from alembic import op
@@ -10,7 +10,7 @@ import sqlalchemy as sa
 
 
 # revision identifiers, used by Alembic.
-revision = '398d408e6978'
+revision = '756d8b6a3bfb'
 down_revision = None
 branch_labels = None
 depends_on = None
@@ -27,9 +27,7 @@ def upgrade():
     sa.Column('phone', sa.String(length=20), nullable=True),
     sa.Column('created_at', sa.DateTime(), nullable=True),
     sa.Column('updated_at', sa.DateTime(), nullable=True),
-    sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('email'),
-    sa.UniqueConstraint('phone')
+    sa.PrimaryKeyConstraint('id')
     )
     op.create_table('donations',
     sa.Column('id', sa.Integer(), nullable=False),
@@ -53,7 +51,7 @@ def upgrade():
     )
     op.create_table('impact',
     sa.Column('id', sa.Integer(), nullable=False),
-    sa.Column('message', sa.String(length=255), nullable=False),
+    sa.Column('description', sa.String(length=255), nullable=False),
     sa.Column('metric', sa.String(length=100), nullable=False),
     sa.Column('value', sa.Float(), nullable=False),
     sa.Column('date', sa.DateTime(), nullable=False),
@@ -67,8 +65,7 @@ def upgrade():
     sa.Column('message', sa.Text(), nullable=True),
     sa.Column('created_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=True),
     sa.Column('updated_at', sa.DateTime(), server_default=sa.text('(CURRENT_TIMESTAMP)'), nullable=True),
-    sa.PrimaryKeyConstraint('id'),
-    sa.UniqueConstraint('contact_email')
+    sa.PrimaryKeyConstraint('id')
     )
     op.create_table('programs',
     sa.Column('id', sa.Integer(), nullable=False),

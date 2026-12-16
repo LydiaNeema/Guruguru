@@ -5,7 +5,7 @@ class Partnership(db.Model):
     
     id = db.Column(db.Integer, primary_key=True)
     org_name = db.Column(db.String(100), nullable=False)
-    contact_email = db.Column(db.String(100), nullable=False, unique=True)
+    contact_email = db.Column(db.String(100), nullable=False)
     message = db.Column(db.Text, nullable=True)
     created_at = db.Column(db.DateTime, server_default=db.func.now())
     updated_at = db.Column(db.DateTime, server_default=db.func.now(), onupdate=db.func.now())
