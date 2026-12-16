@@ -3,6 +3,8 @@
 import React, { useEffect } from "react";
 import Image from "next/image";
 import Link from "next/link";
+import ProgramsSection from "@/src/components/ProgramsSection";
+import TestimonialsSection from "@/src/components/TestimonialsSection";
 
 export default function Home() {
   // smooth scroll for internal links (works client-side)
@@ -117,23 +119,7 @@ export default function Home() {
       <section id="WhatWeDo" className="py-16 bg-gray-50">
         <div className="max-w-6xl mx-auto px-6">
           <h3 className="text-2xl font-bold text-center mb-8">Our Programs</h3>
-          <div className="grid md:grid-cols-3 gap-6">
-            <ProgramCard
-              title="Academic Excellence"
-              desc="Child-centered curriculum, trained teachers, after-school support and learning materials for all students."
-              icon="📚"
-            />
-            <ProgramCard
-              title="Meals & Nutrition"
-              desc="Daily school meals and nutrition education so children can learn without hunger."
-              icon="🍲"
-            />
-            <ProgramCard
-              title="Community Outreach"
-              desc="Health camps, clean water projects, and parent engagement programs that strengthen families."
-              icon="🤝"
-            />
-          </div>
+          <ProgramsSection />
         </div>
       </section>
 
@@ -141,21 +127,7 @@ export default function Home() {
       <section id="Stories" className="py-16 bg-white">
         <div className="max-w-6xl mx-auto px-6">
           <h3 className="text-2xl font-bold text-center mb-8">Stories & Testimonials</h3>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            <Testimonial
-              quote="Before the school started providing meals, my child missed classes. Now she is top of her class and proud."
-              author="Jane — Parent"
-            />
-            <Testimonial
-              quote="The scholarship allowed me to continue learning. I now dream of becoming a teacher."
-              author="Samuel — Student"
-            />
-            <Testimonial
-              quote="The community garden project has decreased hunger and taught practical skills to students."
-              author="Mrs. Wanjiru — Teacher"
-            />
-          </div>
+          <TestimonialsSection />
         </div>
       </section>
 
@@ -231,25 +203,6 @@ function Metric({ number, label }) {
       <div className="text-2xl md:text-3xl font-extrabold">{number}</div>
       <div className="mt-1 text-sm">{label}</div>
     </div>
-  );
-}
-
-function ProgramCard({ title, desc, icon }) {
-  return (
-    <article className="bg-white rounded-lg shadow-sm p-6 border">
-      <div className="text-3xl">{icon}</div>
-      <h4 className="mt-4 font-semibold text-lg">{title}</h4>
-      <p className="mt-2 text-gray-600">{desc}</p>
-    </article>
-  );
-}
-
-function Testimonial({ quote, author }) {
-  return (
-    <blockquote className="bg-gray-50 p-6 rounded-lg shadow-sm border">
-      <p className="text-gray-800 italic">“{quote}”</p>
-      <cite className="mt-4 block text-sm text-gray-600">— {author}</cite>
-    </blockquote>
   );
 }
 

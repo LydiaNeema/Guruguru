@@ -18,13 +18,13 @@ export default function Footer() {
             </p>
 
             <div className="mt-4 flex items-center space-x-3">
-              <a
+              <Link
                 href="/#Donate"
                 className="inline-flex items-center px-3 py-2 rounded-md bg-yellow-500 hover:bg-yellow-600 text-white text-sm font-medium focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-yellow-400"
               >
                 Donate
-              </a>
-              <a href="/#ContactUs" className="text-sm hover:underline">Contact</a>
+              </Link>
+              <Link href="/contact" className="text-sm hover:underline">Contact</Link>
             </div>
           </div>
 
