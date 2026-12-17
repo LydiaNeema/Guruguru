@@ -12,6 +12,16 @@ const FALLBACK_IMPACT = [
   { id: "active_volunteers", metric: "active_volunteers", description: "Active volunteers", value: 6, unit: "+" },
 ];
 
+// Emoji shown on the full Impact page, matched by metric key.
+const ICONS = {
+  students_supported: "🎓",
+  new_classrooms: "🏫",
+  pass_rate: "📈",
+  community_projects: "🌍",
+  monthly_meals: "🍲",
+  active_volunteers: "🙋",
+};
+
 // Three looks for the same numbers: the hero banner, the small cards, a full page.
 const VARIANTS = {
   // Floating white strip under the hero
@@ -39,6 +49,7 @@ const VARIANTS = {
   grid: {
     wrapper: "grid grid-cols-2 md:grid-cols-3 gap-6",
     card: "rounded-2xl bg-white p-8 text-center shadow-sm ring-1 ring-brand-900/5",
+    icon: "mb-3 text-4xl",
     number: "font-heading text-4xl font-semibold text-brand-700",
     label: "mt-2 text-gray-700",
   },
@@ -51,12 +62,15 @@ function formatValue({ value, unit }) {
 /**
  * metrics -- optional list of metric keys to show, in that order
  *            (e.g. ["students_supported", "pass_rate"]). Omit it to show all.
- * variant -- "hero" | "card" | "grid"
+ * variant -- "band" | "hero" | "card" | "grid"
+ * initialRecords -- figures already fetched on the server. When given, they are
+ *            used straight away and the browser does not fetch again.
  */
-export default function ImpactStats({ metrics, variant = "grid" }) {
-  const [records, setRecords] = useState(FALLBACK_IMPACT);
+export default function ImpactStats({ metrics, variant = "grid", initialRecords }) {
+  const [records, setRecords] = useState(initialRecords || FALLBACK_IMPACT);
 
   useEffect(() => {
+    if (initialRecords) return;
     let cancelled = false;
     getImpact()
       .then((data) => {
@@ -66,7 +80,7 @@ export default function ImpactStats({ metrics, variant = "grid" }) {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [initialRecords]);
 
   const shown = metrics
     ? metrics.map((key) => records.find((r) => r.metric === key)).filter(Boolean)
@@ -77,6 +91,9 @@ export default function ImpactStats({ metrics, variant = "grid" }) {
     <div className={style.wrapper}>
       {shown.map((item) => (
         <div key={item.id} className={style.card}>
+          {style.icon && ICONS[item.metric] && (
+            <div className={style.icon} aria-hidden="true">{ICONS[item.metric]}</div>
+          )}
           <div className={style.number}>{formatValue(item)}</div>
           <div className={style.label}>{item.description}</div>
         </div>
