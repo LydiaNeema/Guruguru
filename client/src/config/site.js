@@ -12,6 +12,11 @@ export const siteConfig = {
   learners: "500+", // CONFIRM: current number of learners enrolled
   levels: "PP1 to Grade 9",
 
+  logo: "/survey3.jpg", // the logo file in client/public/
+
+  // Add the school's real page addresses here. Icons only appear for links that are filled in.
+  social: { facebook: "", instagram: "", twitter: "" },
+
   email: "info@guruguru.school", // CONFIRM this mailbox exists
   phone: "+254 721286531",
   phoneLink: "+254721286531", // same number with no spaces, for tel: links

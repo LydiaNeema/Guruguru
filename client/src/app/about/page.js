@@ -90,9 +90,9 @@ const FAQS = [
 ];
 
 const buttonPrimary =
-  "inline-block rounded-md bg-yellow-500 px-5 py-2.5 font-semibold text-gray-900 hover:bg-yellow-400 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-600 focus-visible:ring-offset-2";
+  "inline-block rounded-md bg-gold-400 px-5 py-2.5 font-semibold text-gray-900 hover:bg-gold-500 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2";
 const buttonSecondary =
-  "inline-block rounded-md border border-gray-300 bg-white px-5 py-2.5 font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-yellow-600 focus-visible:ring-offset-2";
+  "inline-block rounded-md border border-gray-300 bg-white px-5 py-2.5 font-semibold text-gray-800 hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-gold-400 focus-visible:ring-offset-2";
 
 export default function AboutUs() {
   return (
@@ -117,7 +117,7 @@ export default function AboutUs() {
 
             <dl className="mb-8 grid grid-cols-1 sm:grid-cols-2 gap-x-6 gap-y-3 text-sm">
               {FACTS.map(([label, value]) => (
-                <div key={label} className="border-l-4 border-yellow-500 pl-3">
+                <div key={label} className="border-l-4 border-gold-400 pl-3">
                   <dt className="font-semibold text-gray-900">{label}</dt>
                   <dd className="text-gray-700">{value}</dd>
                 </div>
@@ -200,7 +200,7 @@ export default function AboutUs() {
           </div>
           <ul className="grid sm:grid-cols-2 lg:grid-cols-4 gap-5">
             {VALUES.map(([name, text]) => (
-              <li key={name} className="border-l-4 border-yellow-500 bg-white p-4 shadow-sm">
+              <li key={name} className="border-l-4 border-gold-400 bg-white p-4 shadow-sm">
                 <strong className="block text-gray-900">{name}</strong>
                 <span className="text-sm text-gray-700">{text}</span>
               </li>

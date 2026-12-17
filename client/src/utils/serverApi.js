@@ -15,3 +15,16 @@ export async function fetchImpactServer() {
     return null;
   }
 }
+
+// Gallery photos, fetched on the server. Returns the list (it may be empty),
+// or null if the API could not be reached.
+export async function fetchGalleryServer() {
+  try {
+    const res = await fetch(`${API_URL}/gallery`, { next: { revalidate: 60 } });
+    if (!res.ok) return null;
+    const data = await res.json();
+    return Array.isArray(data) ? data : null;
+  } catch {
+    return null;
+  }
+}

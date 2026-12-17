@@ -5,7 +5,7 @@ import { submitContact, getFieldErrors, errorMessage } from "@/src/utils/api";
 const EMPTY_FORM = { name: "", email: "", phone: "", subject: "", message: "" };
 
 const inputClass =
-  "w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-500";
+  "w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500";
 
 function Field({ label, name, error, children }) {
   return (
@@ -82,7 +82,7 @@ export default function Contact() {
           <button
             type="submit"
             disabled={status === "sending"}
-            className="rounded bg-yellow-500 px-5 py-2 font-semibold text-gray-900 hover:bg-yellow-400 disabled:opacity-60"
+            className="rounded bg-gold-400 px-5 py-2 font-semibold text-gray-900 hover:bg-gold-500 disabled:opacity-60"
           >
             {status === "sending" ? "Sending..." : "Send message"}
           </button>

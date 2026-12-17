@@ -3,7 +3,7 @@ import React, { useState } from "react";
 import { getFieldErrors, errorMessage } from "@/src/utils/api";
 
 const inputClass =
-  "w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-yellow-500";
+  "w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500";
 
 function buildInitial(fields) {
   return Object.fromEntries(fields.map((f) => [f.name, f.defaultValue ?? ""]));
@@ -122,7 +122,7 @@ export default function ApiForm({ fields, submit, submitLabel = "Submit", succes
         <button
           type="submit"
           disabled={status === "sending"}
-          className="rounded bg-yellow-500 px-5 py-2 font-semibold text-gray-900 hover:bg-yellow-400 disabled:opacity-60"
+          className="rounded bg-gold-400 px-5 py-2 font-semibold text-gray-900 hover:bg-gold-500 disabled:opacity-60"
         >
           {status === "sending" ? "Sending..." : submitLabel}
         </button>

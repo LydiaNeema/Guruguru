@@ -28,7 +28,7 @@ export default function Donate() {
         <p className="text-gray-600 mb-4">
           Small gifts add up. Your donation funds meals, learning materials and scholarships.
         </p>
-        <p className="text-sm text-gray-600 mb-8 rounded border border-yellow-300 bg-yellow-50 p-3">
+        <p className="text-sm text-gray-600 mb-8 rounded border border-gold-300 bg-gold-300/20 p-3">
           Tell us what you would like to give. We will email you payment instructions to complete your gift.
         </p>
 
