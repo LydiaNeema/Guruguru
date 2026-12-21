@@ -12,7 +12,7 @@ export const siteConfig = {
   learners: "500+", // CONFIRM: current number of learners enrolled
   levels: "PP1 to Grade 9",
 
-  logo: "/survey3.jpg", // the logo file in client/public/
+  logo: "/Guruguru7.jpeg", // the logo file in client/public/
 
   // Add the school's real page addresses here. Icons only appear for links that are filled in.
   social: { facebook: "", instagram: "", twitter: "" },
