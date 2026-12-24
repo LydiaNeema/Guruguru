@@ -1,6 +1,7 @@
 import { Fraunces, Nunito_Sans } from "next/font/google";
 import "./globals.css";
 import Footer from "@/src/components/Footer";
+import ChromeGate from "@/src/components/ChromeGate";
 import Navbar from "@/src/components/NavBar";
 import React from "react";
 
@@ -32,17 +33,24 @@ export default function RootLayout({ children }) {
   return (
     <html lang="en" className={`${display.variable} ${body.variable}`}>
       <body className="antialiased">
-        <a
-          href="#main-content"
-          className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold-400 focus:px-5 focus:py-2 focus:font-bold focus:text-brand-900"
+        <ChromeGate
+          top={
+            <>
+              <a
+                href="#main-content"
+                className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-50 focus:rounded-full focus:bg-gold-400 focus:px-5 focus:py-2 focus:font-bold focus:text-brand-900"
+              >
+                Skip to main content
+              </a>
+              <Navbar />
+            </>
+          }
+          bottom={<Footer />}
         >
-          Skip to main content
-        </a>
-        <Navbar />
-        <div id="main-content" tabIndex={-1} className="outline-none">
-          {children}
-        </div>
-        <Footer />
+          <div id="main-content" tabIndex={-1} className="outline-none">
+            {children}
+          </div>
+        </ChromeGate>
       </body>
     </html>
   );

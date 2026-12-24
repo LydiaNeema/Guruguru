@@ -5,23 +5,37 @@ from flask_jwt_extended import JWTManager
 
 from .extensions import db, migrate, api
 from .config import DevelopmentConfig  # Switch later if needed
+from .security import register_jwt_handlers
 
 
-def create_app():
+def create_app(config_object=DevelopmentConfig):
     app = Flask(__name__)
     app.url_map.strict_slashes = False
 
     # ------------------- Config -------------------
-    app.config.from_object(DevelopmentConfig)
+    app.config.from_object(config_object)
+
+    # Refuse to start with missing or weak secrets: a guessable key would let
+    # anyone forge a login token.
+    for key in ("SECRET_KEY", "JWT_SECRET_KEY"):
+        value = app.config.get(key)
+        if not value or len(value) < 32:
+            raise RuntimeError(
+                f"{key} is missing or too short (needs 32+ characters). "
+                "Set it in server/.env (see .env.example)."
+            )
 
     # ------------------- Extensions -------------------
     db.init_app(app)
     migrate.init_app(app, db)
-    JWTManager(app)
+    jwt = JWTManager(app)
+    register_jwt_handlers(jwt)
     api.init_app(app)
-    CORS(app)
+    origins = [o.strip() for o in app.config["CORS_ORIGINS"].split(",")]
+    CORS(app, origins=origins)
 
     # ------------------- Import models -------------------
+    from app.models.admin import AdminUser
     from app.models.contact import Contact
     from app.models.donations import Donations
     from app.models.gallery import Gallery
@@ -33,6 +47,7 @@ def create_app():
     from app.models.volunteers import Volunteer
 
     # ------------------- Register blueprints -------------------
+    from app.routes.auth import auth_bp
     from app.routes.school import school_bp
     from app.routes.donations import donations_bp
     from app.routes.gallery import gallery_bp
@@ -43,6 +58,7 @@ def create_app():
     from app.routes.volunteers import volunteers_bp
     from app.routes.contact import contact_bp
 
+    app.register_blueprint(auth_bp, url_prefix="/auth")
     app.register_blueprint(school_bp, url_prefix="/schools")
     app.register_blueprint(donations_bp, url_prefix="/donations")
     app.register_blueprint(gallery_bp, url_prefix="/gallery")
@@ -52,6 +68,10 @@ def create_app():
     app.register_blueprint(testimonials_bp, url_prefix="/testimonials")
     app.register_blueprint(volunteers_bp, url_prefix="/volunteers")
     app.register_blueprint(contact_bp, url_prefix="/contact")
+
+    # ------------------- Command-line tools -------------------
+    from app.cli import register_cli
+    register_cli(app)
 
     # ------------------- Default route -------------------
     @app.route("/")

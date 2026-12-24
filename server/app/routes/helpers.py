@@ -3,6 +3,7 @@ import re
 from datetime import date, datetime, timezone
 
 from flask import jsonify, request
+from flask_jwt_extended import jwt_required
 from sqlalchemy.exc import IntegrityError
 
 from app import db
@@ -99,11 +100,15 @@ def validate_fields(data, spec, partial=False):
 
 def register_crud(bp, model, label, spec,
                   actions=("list", "get", "create", "update", "delete"),
-                  order_by=None, echo=True):
+                  public=("list", "get"), order_by=None, echo=True):
     """Attach list / get / create / update / delete routes to a blueprint.
 
-    actions -- which routes to create. Resources holding personal data
-               (contact, volunteers...) only get "create" for now.
+    actions -- which routes to create.
+    public  -- which of those anyone may use. Every OTHER action requires an
+               admin login (a valid token in the Authorization header).
+               Website content: public=("list", "get") so visitors can read it.
+               Visitor forms:   public=("create",) so visitors can submit but
+               only admins can read what was submitted.
     echo    -- if False, POST answers with a short thank-you instead of
                sending the submitted record back.
     """
@@ -175,13 +180,17 @@ def register_crud(bp, model, label, spec,
         db.session.commit()
         return "", 204
 
+    def guarded(action, view):
+        """Anyone may call public actions; the rest need a valid admin token."""
+        return view if action in public else jwt_required()(view)
+
     if "list" in actions:
-        bp.add_url_rule("/", "list", list_items, methods=["GET"])
+        bp.add_url_rule("/", "list", guarded("list", list_items), methods=["GET"])
     if "create" in actions:
-        bp.add_url_rule("/", "create", create_item, methods=["POST"])
+        bp.add_url_rule("/", "create", guarded("create", create_item), methods=["POST"])
     if "get" in actions:
-        bp.add_url_rule("/<int:item_id>", "get", get_item, methods=["GET"])
+        bp.add_url_rule("/<int:item_id>", "get", guarded("get", get_item), methods=["GET"])
     if "update" in actions:
-        bp.add_url_rule("/<int:item_id>", "update", update_item, methods=["PUT"])
+        bp.add_url_rule("/<int:item_id>", "update", guarded("update", update_item), methods=["PUT"])
     if "delete" in actions:
-        bp.add_url_rule("/<int:item_id>", "delete", delete_item, methods=["DELETE"])
+        bp.add_url_rule("/<int:item_id>", "delete", guarded("delete", delete_item), methods=["DELETE"])

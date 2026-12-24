@@ -8,4 +8,4 @@ register_crud(partnerships_bp, Partnership, "Partnership enquiry", {
     "org_name": {"type": "str", "max": 100, "required": True},
     "contact_email": {"type": "email", "max": 100, "required": True},
     "message": {"type": "text"},
-}, actions=("create",), echo=False)
+}, actions=("list", "create", "delete"), public=("create",), order_by=Partnership.id.desc(), echo=False)

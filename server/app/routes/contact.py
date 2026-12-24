@@ -10,4 +10,4 @@ register_crud(contact_bp, Contact, "Message", {
     "subject": {"type": "str", "max": 150},
     "message": {"type": "text", "required": True},
     "phone": {"type": "str", "max": 20},
-}, actions=("create",), echo=False)
+}, actions=("list", "create", "delete"), public=("create",), order_by=Contact.id.desc(), echo=False)

@@ -11,4 +11,4 @@ register_crud(volunteers_bp, Volunteer, "Volunteer application", {
     "skills": {"type": "text"},
     "availability": {"type": "str", "max": 100},
     "notes": {"type": "text"},
-}, actions=("create",), echo=False)
+}, actions=("list", "create", "delete"), public=("create",), order_by=Volunteer.id.desc(), echo=False)

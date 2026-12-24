@@ -1,5 +1,6 @@
 # app/config.py
 import os
+from datetime import timedelta
 from dotenv import load_dotenv
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
@@ -18,6 +19,14 @@ class Config:
     JWT_SECRET_KEY = os.getenv("JWT_SECRET_KEY")
     SQLALCHEMY_TRACK_MODIFICATIONS = False
 
+    # How long a login lasts before the admin must sign in again
+    JWT_ACCESS_TOKEN_EXPIRES = timedelta(hours=8)
+
+    # Which websites may call this API from a browser. "*" (any) is fine while
+    # developing; in production set CORS_ORIGINS to your real site address,
+    # e.g. CORS_ORIGINS=https://guruguru.school
+    CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*")
+
 
 class DevelopmentConfig(Config):
     DEBUG = True
@@ -29,6 +38,8 @@ class DevelopmentConfig(Config):
 
 class TestingConfig(Config):
     TESTING = True
+    SECRET_KEY = "test-secret-key-for-automated-tests-only"
+    JWT_SECRET_KEY = "test-jwt-secret-key-for-automated-tests-only"
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
 
 
