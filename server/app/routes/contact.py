@@ -8,6 +8,6 @@ register_crud(contact_bp, Contact, "Message", {
     "name": {"type": "str", "max": 100, "required": True},
     "email": {"type": "email", "max": 100, "required": True},
     "subject": {"type": "str", "max": 150},
-    "message": {"type": "text", "required": True},
+    "message": {"type": "text", "max": 5000, "required": True},
     "phone": {"type": "str", "max": 20},
-}, actions=("list", "create", "delete"), public=("create",), order_by=Contact.id.desc(), echo=False)
+}, actions=("list", "create", "delete"), public=("create",), order_by=Contact.id.desc(), echo=False, form=True)

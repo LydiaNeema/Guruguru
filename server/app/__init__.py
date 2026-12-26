@@ -1,6 +1,7 @@
 # app/__init__.py
-from flask import Flask
+from flask import Flask, jsonify
 from flask_cors import CORS
+from werkzeug.exceptions import HTTPException
 from flask_jwt_extended import JWTManager
 
 from .extensions import db, migrate, api
@@ -48,6 +49,7 @@ def create_app(config_object=DevelopmentConfig):
 
     # ------------------- Register blueprints -------------------
     from app.routes.auth import auth_bp
+    from app.routes.forms import forms_bp
     from app.routes.school import school_bp
     from app.routes.donations import donations_bp
     from app.routes.gallery import gallery_bp
@@ -59,6 +61,7 @@ def create_app(config_object=DevelopmentConfig):
     from app.routes.contact import contact_bp
 
     app.register_blueprint(auth_bp, url_prefix="/auth")
+    app.register_blueprint(forms_bp, url_prefix="/forms")
     app.register_blueprint(school_bp, url_prefix="/schools")
     app.register_blueprint(donations_bp, url_prefix="/donations")
     app.register_blueprint(gallery_bp, url_prefix="/gallery")
@@ -68,6 +71,18 @@ def create_app(config_object=DevelopmentConfig):
     app.register_blueprint(testimonials_bp, url_prefix="/testimonials")
     app.register_blueprint(volunteers_bp, url_prefix="/volunteers")
     app.register_blueprint(contact_bp, url_prefix="/contact")
+
+    # ------------------- Errors as JSON -------------------
+    @app.errorhandler(HTTPException)
+    def json_http_error(error):
+        if error.code is None or error.code < 400:
+            return error  # redirects and the like pass through untouched
+        messages = {
+            404: "That address does not exist.",
+            405: "That action is not allowed here.",
+            413: "That request is too large.",
+        }
+        return jsonify({"error": messages.get(error.code, error.name)}), error.code
 
     # ------------------- Command-line tools -------------------
     from app.cli import register_cli

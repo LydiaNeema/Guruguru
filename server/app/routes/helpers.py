@@ -6,7 +6,7 @@ from flask import jsonify, request
 from flask_jwt_extended import jwt_required
 from sqlalchemy.exc import IntegrityError
 
-from app import db
+from app import antispam, db
 
 EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
@@ -100,7 +100,7 @@ def validate_fields(data, spec, partial=False):
 
 def register_crud(bp, model, label, spec,
                   actions=("list", "get", "create", "update", "delete"),
-                  public=("list", "get"), order_by=None, echo=True):
+                  public=("list", "get"), order_by=None, echo=True, form=False):
     """Attach list / get / create / update / delete routes to a blueprint.
 
     actions -- which routes to create.
@@ -111,6 +111,9 @@ def register_crud(bp, model, label, spec,
                only admins can read what was submitted.
     echo    -- if False, POST answers with a short thank-you instead of
                sending the submitted record back.
+    form    -- True for forms that anonymous visitors submit: turns on the
+               spam checks in app/antispam.py (honeypot, form token, link
+               limit, rate limits).
     """
 
     def error(message, status):
@@ -139,15 +142,30 @@ def register_crud(bp, model, label, spec,
         data = get_json_object()
         if data is None:
             return error("Request body must be a JSON object.", 400)
+
+        if form:
+            stopped = antispam.screen(label, data)
+            if stopped is not None:
+                return stopped
+
         clean, errors = validate_fields(data, spec)
+        if form:
+            errors.update(antispam.link_errors(clean, spec))
         if errors:
             return jsonify({"errors": errors}), 400
+
+        if form:
+            wait = antispam.saves_blocked(label)
+            if wait:
+                return antispam.too_many_saves(wait)
 
         item = model(**clean)
         db.session.add(item)
         conflict = commit_or_conflict()
         if conflict:
             return conflict
+        if form:
+            antispam.record_save(label)
         if echo:
             return jsonify(item.to_dict()), 201
         return jsonify({"id": item.id, "message": f"{label} received."}), 201

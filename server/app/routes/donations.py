@@ -18,4 +18,4 @@ register_crud(donations_bp, Donations, "Donation", {
     "type": {"type": "str", "max": 50, "required": True,
              "choices": ("one-time", "recurring")},
     "date": {"type": "datetime", "default": now_utc},
-}, actions=("list", "create", "delete"), public=("create",), order_by=Donations.id.desc(), echo=False)
+}, actions=("list", "create", "delete"), public=("create",), order_by=Donations.id.desc(), echo=False, form=True)

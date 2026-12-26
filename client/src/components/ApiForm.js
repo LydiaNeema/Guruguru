@@ -1,6 +1,6 @@
 "use client";
-import React, { useState } from "react";
-import { getFieldErrors, errorMessage } from "@/src/utils/api";
+import React, { useCallback, useEffect, useState } from "react";
+import { getFieldErrors, errorMessage, getFormToken, submitForm } from "@/src/utils/api";
 
 const inputClass =
   "w-full rounded border border-gray-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-brand-500";
@@ -12,17 +12,36 @@ function buildInitial(fields) {
 /**
  * A reusable form that sends its values to the API.
  *
- * fields       -- [{ name, label, type, required, maxLength, min, step, options, defaultValue }]
- *                 `name` must match the field name the API expects.
- *                 type: "text" (default), "email", "tel", "number", "textarea", "select".
- * submit       -- async function that takes the values and calls the API.
+ * fields         -- [{ name, label, type, required, maxLength, min, step, options, defaultValue }]
+ *                   `name` must match the field name the API expects.
+ *                   type: "text" (default), "email", "tel", "number", "textarea", "select".
+ * endpoint       -- the API address to post to, e.g. "/contact" (lets a page stay a server component)
+ * submit         -- OR an async function that takes the values and calls the API
  * successMessage -- shown after the API accepts the form.
+ *
+ * Spam protection: when the form opens it fetches a signed token from the server and sends it
+ * back with the answers. It also holds a hidden "trap" field that people never see but bots
+ * fill in. See server/app/antispam.py.
  */
-export default function ApiForm({ fields, submit, submitLabel = "Submit", successMessage }) {
+export default function ApiForm({ fields, endpoint, submit, submitLabel = "Submit", successMessage }) {
   const [form, setForm] = useState(() => buildInitial(fields));
+  const [trap, setTrap] = useState(""); // the hidden trap field: people leave it empty
+  const [token, setToken] = useState("");
   const [status, setStatus] = useState("idle"); // idle | sending | success | error
   const [fieldErrors, setFieldErrors] = useState({});
   const [message, setMessage] = useState("");
+
+  const loadToken = useCallback(async () => {
+    try {
+      setToken(await getFormToken());
+    } catch {
+      setToken(""); // the server will say so when the form is sent
+    }
+  }, []);
+
+  useEffect(() => {
+    loadToken();
+  }, [loadToken]);
 
   const handleChange = (e) => {
     const { name, value } = e.target;
@@ -36,7 +55,7 @@ export default function ApiForm({ fields, submit, submitLabel = "Submit", succes
     setMessage("");
 
     // Number inputs give us text; the API expects real numbers.
-    const payload = { ...form };
+    const payload = { ...form, form_token: token, website: trap };
     fields.forEach((f) => {
       if (f.type === "number" && payload[f.name] !== "") {
         payload[f.name] = Number(payload[f.name]);
@@ -44,13 +63,17 @@ export default function ApiForm({ fields, submit, submitLabel = "Submit", succes
     });
 
     try {
-      await submit(payload);
+      if (submit) await submit(payload);
+      else await submitForm(endpoint, payload);
       setForm(buildInitial(fields));
+      setTrap("");
       setStatus("success");
+      loadToken(); // a fresh token for the next submission
     } catch (err) {
       setFieldErrors(getFieldErrors(err));
       setMessage(errorMessage(err));
       setStatus("error");
+      if (err?.response?.data?.code === "form_token") loadToken(); // expired or invalid: get a new one
     }
   };
 
@@ -68,6 +91,21 @@ export default function ApiForm({ fields, submit, submitLabel = "Submit", succes
       )}
 
       <form onSubmit={handleSubmit} className="space-y-5 bg-white p-6 rounded-lg shadow-sm border">
+        {/* Trap for bots. Moved off-screen (not display:none, which smart bots detect) and
+            hidden from keyboards, screen readers and browser autofill. */}
+        <div aria-hidden="true" className="absolute -left-[9999px] h-px w-px overflow-hidden">
+          <label htmlFor="website">Leave this field empty</label>
+          <input
+            id="website"
+            name="website"
+            type="text"
+            tabIndex={-1}
+            autoComplete="off"
+            value={trap}
+            onChange={(e) => setTrap(e.target.value)}
+          />
+        </div>
+
         {fields.map((f) => (
           <div key={f.name}>
             <label htmlFor={f.name} className="block text-sm font-medium text-gray-700 mb-1">
@@ -83,6 +121,7 @@ export default function ApiForm({ fields, submit, submitLabel = "Submit", succes
                 value={form[f.name]}
                 onChange={handleChange}
                 required={f.required}
+                maxLength={f.maxLength ?? 5000}
                 className={inputClass}
               />
             ) : f.type === "select" ? (

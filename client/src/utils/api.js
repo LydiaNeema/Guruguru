@@ -20,6 +20,11 @@ export const submitVolunteer = async (data) => (await api.post("/volunteers", da
 export const submitPartnership = async (data) => (await api.post("/partnerships", data)).data;
 export const submitDonation = async (data) => (await api.post("/donations", data)).data;
 
+// ---- Spam protection (see server/app/antispam.py) ----
+// Every public form asks the server for a signed token when it opens, and sends it back with the answers.
+export const getFormToken = async () => (await api.get("/forms/token")).data.token;
+export const submitForm = async (endpoint, data) => (await api.post(endpoint, data)).data;
+
 // ---- Turning API errors into something a visitor can read ----
 
 // Field-by-field problems, e.g. { email: "Must be a valid email address." }

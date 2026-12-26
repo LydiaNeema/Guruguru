@@ -62,3 +62,43 @@ def register_jwt_handlers(jwt):
     @jwt.expired_token_loader
     def expired_token(header, payload):
         return jsonify({"error": "Your session has expired. Please log in again."}), 401
+
+
+class RateLimiter:
+    """Allows at most `max_events` per `window_seconds` for each key.
+
+    Used to stop one connection flooding a public form. Like the login
+    throttle, it remembers inside one running server process.
+    """
+
+    def __init__(self, max_events, window_seconds):
+        self.max_events = max_events
+        self.window = window_seconds
+        self._events = defaultdict(deque)
+
+    def _recent(self, key):
+        now = time.monotonic()
+        events = self._events[key]
+        while events and now - events[0] > self.window:
+            events.popleft()
+        return events
+
+    def retry_after(self, key):
+        """0 if another event is allowed, otherwise how many seconds to wait."""
+        events = self._recent(key)
+        if len(events) < self.max_events:
+            return 0
+        return max(1, int(self.window - (time.monotonic() - events[0])))
+
+    def record(self, key):
+        self._recent(key).append(time.monotonic())
+
+    def hit(self, key):
+        """Count one event. Returns 0 if allowed, else the seconds to wait."""
+        wait = self.retry_after(key)
+        if not wait:
+            self.record(key)
+        return wait
+
+    def clear(self):
+        self._events.clear()

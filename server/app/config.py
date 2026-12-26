@@ -27,6 +27,14 @@ class Config:
     # e.g. CORS_ORIGINS=https://guruguru.school
     CORS_ORIGINS = os.getenv("CORS_ORIGINS", "*")
 
+    # Biggest request body accepted (messages are at most a few thousand characters)
+    MAX_CONTENT_LENGTH = 64 * 1024
+
+    # Spam protection on the public forms (see app/antispam.py)
+    ANTISPAM_ENABLED = True
+    ANTISPAM_MIN_SECONDS = 2            # a form submitted faster than this is not a person
+    ANTISPAM_MAX_AGE_SECONDS = 4 * 3600  # a form left open longer than this must be reloaded
+
 
 class DevelopmentConfig(Config):
     DEBUG = True
@@ -40,6 +48,7 @@ class TestingConfig(Config):
     TESTING = True
     SECRET_KEY = "test-secret-key-for-automated-tests-only"
     JWT_SECRET_KEY = "test-jwt-secret-key-for-automated-tests-only"
+    ANTISPAM_ENABLED = False  # the spam tests switch it on themselves
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
 
 
