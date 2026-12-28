@@ -35,6 +35,18 @@ class Config:
     ANTISPAM_MIN_SECONDS = 2            # a form submitted faster than this is not a person
     ANTISPAM_MAX_AGE_SECONDS = 4 * 3600  # a form left open longer than this must be reloaded
 
+    # Email alerts to the school's staff (leave MAIL_SERVER empty to switch them off)
+    MAIL_SERVER = os.getenv("MAIL_SERVER", "")
+    MAIL_PORT = int(os.getenv("MAIL_PORT", "587"))
+    MAIL_USE_TLS = os.getenv("MAIL_USE_TLS", "true").lower() == "true"    # port 587 (STARTTLS)
+    MAIL_USE_SSL = os.getenv("MAIL_USE_SSL", "false").lower() == "true"   # port 465
+    MAIL_USERNAME = os.getenv("MAIL_USERNAME", "")
+    MAIL_PASSWORD = os.getenv("MAIL_PASSWORD", "")
+    MAIL_SENDER = os.getenv("MAIL_SENDER", "")   # defaults to MAIL_USERNAME
+    NOTIFY_EMAILS = [e.strip() for e in os.getenv("NOTIFY_EMAILS", "").split(",") if e.strip()]
+    MAIL_ASYNC = True                            # send in the background
+    SITE_URL = os.getenv("SITE_URL", "http://localhost:3000")  # used for the admin link in alerts
+
 
 class DevelopmentConfig(Config):
     DEBUG = True
@@ -49,6 +61,9 @@ class TestingConfig(Config):
     SECRET_KEY = "test-secret-key-for-automated-tests-only"
     JWT_SECRET_KEY = "test-jwt-secret-key-for-automated-tests-only"
     ANTISPAM_ENABLED = False  # the spam tests switch it on themselves
+    MAIL_ASYNC = False        # send at once so the tests can check the result
+    MAIL_SERVER = ""           # tests switch email on themselves
+    NOTIFY_EMAILS = []
     SQLALCHEMY_DATABASE_URI = "sqlite:///:memory:"
 
 

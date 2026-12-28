@@ -1,14 +1,13 @@
 """Shared helpers so every resource does validation and CRUD the same way."""
-import re
 from datetime import date, datetime, timezone
 
 from flask import jsonify, request
 from flask_jwt_extended import jwt_required
 from sqlalchemy.exc import IntegrityError
 
-from app import antispam, db
+from app import antispam, db, notifications
+from app.validators import CONTROL_CHARS_RE, EMAIL_RE
 
-EMAIL_RE = re.compile(r"^[^@\s]+@[^@\s]+\.[^@\s]+$")
 
 
 def get_json_object():
@@ -29,6 +28,10 @@ def _convert(kind, value, rules):
         max_len = rules.get("max")
         if max_len and len(value) > max_len:
             return None, f"Must be {max_len} characters or fewer."
+        # One-line fields (names, phone numbers, subjects...) never contain line breaks
+        # or other control characters. Only "text" fields (messages) may.
+        if kind != "text" and CONTROL_CHARS_RE.search(value):
+            return None, "Must not contain line breaks."
         if kind == "email" and not EMAIL_RE.match(value):
             return None, "Must be a valid email address."
         if "choices" in rules and value not in rules["choices"]:
@@ -100,7 +103,7 @@ def validate_fields(data, spec, partial=False):
 
 def register_crud(bp, model, label, spec,
                   actions=("list", "get", "create", "update", "delete"),
-                  public=("list", "get"), order_by=None, echo=True, form=False):
+                  public=("list", "get"), order_by=None, echo=True, form=False, notify=None):
     """Attach list / get / create / update / delete routes to a blueprint.
 
     actions -- which routes to create.
@@ -114,6 +117,8 @@ def register_crud(bp, model, label, spec,
     form    -- True for forms that anonymous visitors submit: turns on the
                spam checks in app/antispam.py (honeypot, form token, link
                limit, rate limits).
+    notify  -- for forms: a notifications.Notice describing the alert email
+               sent to the school's staff after a submission is saved.
     """
 
     def error(message, status):
@@ -166,6 +171,8 @@ def register_crud(bp, model, label, spec,
             return conflict
         if form:
             antispam.record_save(label)
+            if notify:
+                notifications.notify_submission(notify, label, clean)
         if echo:
             return jsonify(item.to_dict()), 201
         return jsonify({"id": item.id, "message": f"{label} received."}), 201
